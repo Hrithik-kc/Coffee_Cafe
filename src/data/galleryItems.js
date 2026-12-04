@@ -1,0 +1,51 @@
+export const GALLERY_ITEMS = [
+  {
+    id: 1,
+    src: "/gallery/twilight-books-coffee.jpg",
+    alt: "Warm twilight café facade and corner window glowing with amber pendant light",
+    caption: "Twilight Corner & Hanging Amber Lamp",
+    gridClass: "md:col-span-4 md:row-span-2",
+  },
+  {
+    id: 2,
+    src: "/gallery/roastery-mural-lounge.jpg",
+    alt: "Modern café lounge with warm copper hearth and dark artistic wall mural",
+    caption: "Copper Hearth & Tasting Lounge",
+    gridClass: "md:col-span-5 md:row-span-1",
+  },
+  {
+    id: 3,
+    src: "/gallery/latte-table-ivy.jpg",
+    alt: "Latte art cups, iced espresso, and rangefinder camera beside lush indoor ivy wall",
+    caption: "Morning Pours & Green Ivy Wall",
+    gridClass: "md:col-span-3 md:row-span-2",
+  },
+  {
+    id: 4,
+    src: "/gallery/espresso-beans-board.jpg",
+    alt: "Cocoa-dusted espresso glass on a rustic timber board surrounded by roasted whole beans",
+    caption: "Roasted Whole Beans & Cocoa Dusting",
+    gridClass: "md:col-span-5 md:row-span-1",
+  },
+  {
+    id: 5,
+    src: "/gallery/window-pastry-cafe.jpg",
+    alt: "Sunlit window table with flaky artisan pastry and morning latte by the café sign",
+    caption: "Window Seat & Artisan Pastry",
+    gridClass: "md:col-span-3 md:row-span-2",
+  },
+  {
+    id: 6,
+    src: "/gallery/wood-coffee-house-room.jpg",
+    alt: "Warm timber-clad coffee house dining room with soft pendant lighting",
+    caption: "Timber Dining Room & Communal Tables",
+    gridClass: "md:col-span-5 md:row-span-2",
+  },
+  {
+    id: 7,
+    src: "/gallery/sunlit-cafe-interior.jpg",
+    alt: "Streaming daylight through tall glass café windows with Edison bulb and greenery",
+    caption: "Streaming Daylight & Indoor Foliage",
+    gridClass: "md:col-span-4 md:row-span-2",
+  },
+];

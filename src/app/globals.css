@@ -1,26 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: "Merriweather", Georgia, serif;
+  --font-serif: "Merriweather", Georgia, serif;
+  --color-espresso: #0b0908;
+  --color-crema: #f3c68f;
+  --color-ivory: #ddd5c9;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: #0b0908;
+    color: #f5efe6;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #0b0908;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Merriweather", Georgia, serif;
+  }
+
+  ::selection {
+    background-color: rgba(243, 198, 143, 0.28);
+    color: #fff8ef;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.font-display {
+  font-family: "Merriweather", Georgia, serif;
+}
+
+/* Custom warm crema text gradient utility */
+.text-crema-gradient {
+  background: linear-gradient(135deg, #fff9f0 0%, #f7d9b0 48%, #f3c68f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle dark frosted surface */
+.glass-espresso {
+  background: rgba(14, 11, 9, 0.68);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+}
+
+@keyframes pulse-gentle {
+
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(4px);
+  }
+}
+
+.animate-scroll-cue {
+  animation: pulse-gentle 2.2s ease-in-out infinite;
 }
