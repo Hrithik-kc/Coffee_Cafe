@@ -13,12 +13,13 @@ const NAV_ITEMS = [
   { label: "Craft", href: "/#craft", targetProgress: 0.43, beatIndex: 2 },
   { label: "Menu", href: "/menu", isRoute: true },
   { label: "Gallery", href: "/gallery", isRoute: true },
+  { label: "About Us", href: "/about", isRoute: true },
   { label: "Reserve", href: "/#reserve", targetProgress: 0.92, beatIndex: 4 },
 ];
 
 /**
  * Ultra-minimal Apple-inspired fixed navigation bar shared across Overview (/),
- * Menu (/menu), and Gallery (/gallery) routes.
+ * Menu (/menu), Gallery (/gallery), and About Us (/about) routes.
  */
 export default function Navbar({
   activeBeat = 0,
@@ -27,7 +28,8 @@ export default function Navbar({
   solidGlass = false,
 }) {
   const pathname = usePathname();
-  const isSubPage = pathname === "/menu" || pathname === "/gallery";
+  const isSubPage =
+    pathname === "/menu" || pathname === "/gallery" || pathname === "/about";
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);

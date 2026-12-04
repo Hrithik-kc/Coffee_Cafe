@@ -8,6 +8,7 @@ const FOOTER_LINKS = [
   { label: "Craft", href: "/#craft" },
   { label: "Menu", href: "/menu" },
   { label: "Gallery", href: "/gallery" },
+  { label: "About Us", href: "/about" },
   { label: "Reserve", href: "/#reserve" },
 ];
 
