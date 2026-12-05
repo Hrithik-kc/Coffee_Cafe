@@ -122,11 +122,11 @@ export default function RoastSteamScrollytelling() {
     });
   }, []);
 
-  // Draw a specific frame index onto the high-DPI canvas with cover aspect ratio
+  // Draw a specific frame index onto the high-DPI canvas (full-bleed cover on desktop, zoomed-out feathered framing on mobile portrait)
   const drawFrameToCanvas = useCallback((desiredIndex) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d", { alpha: false });
+    const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
     const frames = framesRef.current;
@@ -154,13 +154,20 @@ export default function RoastSteamScrollytelling() {
 
     const imgRatio = img.naturalWidth / img.naturalHeight;
     const viewRatio = vw / vh;
+    const isMobilePortrait = vw < 768 && viewRatio < 1.05;
 
     let drawWidth;
     let drawHeight;
     let drawX;
     let drawY;
 
-    if (viewRatio > imgRatio) {
+    if (isMobilePortrait) {
+      // Zoom out on narrow portrait screens so full cup, pour, and floating cards stay visible
+      drawWidth = vw * 1.06;
+      drawHeight = drawWidth / imgRatio;
+      drawX = (vw - drawWidth) * 0.5;
+      drawY = (vh - drawHeight) * 0.52;
+    } else if (viewRatio > imgRatio) {
       drawWidth = vw;
       drawHeight = vw / imgRatio;
       drawX = 0;
@@ -172,9 +179,24 @@ export default function RoastSteamScrollytelling() {
       drawY = 0;
     }
 
+    ctx.clearRect(0, 0, vw, vh);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(img, drawX, drawY, drawWidth, drawHeight);
+
+    // Softly feather top and bottom edges on mobile portrait so the zoomed-out frame melts seamlessly into the page
+    if (isMobilePortrait) {
+      ctx.save();
+      ctx.globalCompositeOperation = "destination-in";
+      const fadeGrad = ctx.createLinearGradient(0, drawY, 0, drawY + drawHeight);
+      fadeGrad.addColorStop(0, "rgba(0,0,0,0)");
+      fadeGrad.addColorStop(0.12, "rgba(0,0,0,1)");
+      fadeGrad.addColorStop(0.88, "rgba(0,0,0,1)");
+      fadeGrad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = fadeGrad;
+      ctx.fillRect(0, drawY - 2, vw, drawHeight + 4);
+      ctx.restore();
+    }
   }, []);
 
   // Synchronize canvas dimensions with viewport & DPR
@@ -188,7 +210,7 @@ export default function RoastSteamScrollytelling() {
       const height = window.innerHeight;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
-      const ctx = canvas.getContext("2d", { alpha: false });
+      const ctx = canvas.getContext("2d", { alpha: true });
       if (ctx) {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
@@ -434,8 +456,8 @@ export default function RoastSteamScrollytelling() {
             }}
           />
 
-          {/* Overscanned High-DPI Canvas */}
-          <div className="absolute inset-0 scale-[1.03] transform-gpu will-change-transform">
+          {/* Overscanned High-DPI Canvas (unscaled on mobile so zoomed-out framing stays intact) */}
+          <div className="absolute inset-0 scale-100 md:scale-[1.03] transform-gpu will-change-transform">
             <canvas
               ref={canvasRef}
               className="block h-full w-full"
@@ -527,7 +549,7 @@ export default function RoastSteamScrollytelling() {
                 beatRefs.current[1] = el;
               }}
               style={{ opacity: 0 }}
-              className="absolute left-6 sm:left-10 lg:left-14 top-1/2 -translate-y-1/2 max-w-md rounded-3xl bg-gradient-to-r from-[#0B0908]/75 via-[#0B0908]/45 to-transparent p-6 sm:p-8 backdrop-blur-[6px] will-change-transform"
+              className="absolute inset-x-4 bottom-6 md:inset-x-auto md:bottom-auto md:left-10 lg:left-14 md:top-1/2 md:-translate-y-1/2 max-w-md mx-auto md:mx-0 rounded-3xl bg-gradient-to-r from-[#0B0908]/85 via-[#0B0908]/65 to-[#0B0908]/45 md:to-transparent p-5 sm:p-8 backdrop-blur-md md:backdrop-blur-[6px] will-change-transform"
             >
               <div className="inline-flex items-center gap-2 rounded-full border border-[#F3C68F]/25 bg-[#0B0908]/70 px-3 py-1">
                 <span className="font-mono text-[10px] tracking-[0.22em] text-[#F3C68F] uppercase">
@@ -552,7 +574,7 @@ export default function RoastSteamScrollytelling() {
                 beatRefs.current[2] = el;
               }}
               style={{ opacity: 0 }}
-              className="absolute right-6 sm:right-10 lg:right-14 top-1/2 -translate-y-1/2 max-w-md rounded-3xl border border-white/[0.08] bg-[#0B0908]/70 p-6 sm:p-8 backdrop-blur-xl shadow-[0_24px_60px_rgba(0,0,0,0.6)] will-change-transform"
+              className="absolute inset-x-4 bottom-6 md:inset-x-auto md:bottom-auto md:right-10 lg:right-14 md:top-1/2 md:-translate-y-1/2 max-w-md mx-auto md:mx-0 rounded-3xl border border-white/[0.08] bg-[#0B0908]/78 md:bg-[#0B0908]/70 p-5 sm:p-8 backdrop-blur-xl shadow-[0_24px_60px_rgba(0,0,0,0.6)] will-change-transform"
             >
               <div className="inline-flex items-center gap-2 rounded-full border border-[#F3C68F]/25 bg-white/[0.04] px-3 py-1">
                 <span className="font-mono text-[10px] tracking-[0.22em] text-[#F3C68F] uppercase">
@@ -593,7 +615,7 @@ export default function RoastSteamScrollytelling() {
                 beatRefs.current[3] = el;
               }}
               style={{ opacity: 0 }}
-              className="absolute left-6 sm:left-10 lg:left-14 top-[44%] -translate-y-1/2 max-w-md rounded-3xl border border-white/[0.08] bg-[#0B0908]/68 p-6 sm:p-8 backdrop-blur-xl shadow-[0_24px_60px_rgba(0,0,0,0.55)] will-change-transform"
+              className="absolute inset-x-4 bottom-6 md:inset-x-auto md:bottom-auto md:left-10 lg:left-14 md:top-[44%] md:-translate-y-1/2 max-w-md mx-auto md:mx-0 rounded-3xl border border-white/[0.08] bg-[#0B0908]/78 md:bg-[#0B0908]/68 p-5 sm:p-8 backdrop-blur-xl shadow-[0_24px_60px_rgba(0,0,0,0.55)] will-change-transform"
             >
               <div className="inline-flex items-center gap-2 rounded-full border border-[#F3C68F]/25 bg-white/[0.04] px-3 py-1">
                 <span className="font-mono text-[10px] tracking-[0.22em] text-[#F3C68F] uppercase">
@@ -618,9 +640,9 @@ export default function RoastSteamScrollytelling() {
                 beatRefs.current[4] = el;
               }}
               style={{ opacity: 0 }}
-              className="absolute inset-x-0 top-[10.5%] sm:top-[11%] mx-auto flex max-w-2xl flex-col items-center px-6 text-center will-change-transform"
+              className="absolute inset-x-0 top-[9%] sm:top-[11%] mx-auto flex max-w-2xl flex-col items-center px-4 sm:px-6 text-center will-change-transform"
             >
-              <div className="rounded-3xl bg-[#0B0908]/55 px-6 py-5 sm:px-9 sm:py-6 backdrop-blur-md border border-white/[0.08] shadow-[0_20px_55px_rgba(0,0,0,0.5)]">
+              <div className="rounded-3xl bg-[#0B0908]/55 px-5 py-4 sm:px-9 sm:py-6 backdrop-blur-md border border-white/[0.08] shadow-[0_20px_55px_rgba(0,0,0,0.5)]">
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#F3C68F]/30 bg-white/[0.05] px-3.5 py-1">
                   <span className="font-mono text-[10px] tracking-[0.22em] text-[#F3C68F] uppercase">
                     WHOLE BEAN &amp; ATELIER GEAR
