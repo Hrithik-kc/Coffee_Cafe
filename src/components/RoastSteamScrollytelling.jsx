@@ -27,6 +27,10 @@ function getFrameUrl(globalIndex) {
   return `/second_folder/ezgif-frame-${num}.jpg`;
 }
 
+function isMobilePortraitViewport(vw, vh) {
+  return vw < 768 && vw / Math.max(1, vh) < 1.05;
+}
+
 function clamp(val, min, max) {
   return Math.max(min, Math.min(max, val));
 }
@@ -154,7 +158,7 @@ export default function RoastSteamScrollytelling() {
 
     const imgRatio = img.naturalWidth / img.naturalHeight;
     const viewRatio = vw / vh;
-    const isMobilePortrait = vw < 768 && viewRatio < 1.05;
+    const isMobilePortrait = isMobilePortraitViewport(vw, vh);
 
     let drawWidth;
     let drawHeight;
@@ -344,8 +348,11 @@ export default function RoastSteamScrollytelling() {
       }
 
       // 5. Five synchronized editorial typography beats
+      // On mobile portrait, keep Beat 1 anchored above the zoomed-out canvas until Beat 5 takes over the top slot.
+      const mobilePortrait = isMobilePortraitViewport(window.innerWidth, window.innerHeight);
+      const beat1End = mobilePortrait ? 0.74 : 0.18;
       const envelopes = [
-        computeBeatEnvelope(progress, 0.0, 0.18, { holdStart: true }),
+        computeBeatEnvelope(progress, 0.0, beat1End, { holdStart: true }),
         computeBeatEnvelope(progress, 0.18, 0.35),
         computeBeatEnvelope(progress, 0.35, 0.52),
         computeBeatEnvelope(progress, 0.52, 0.75),
