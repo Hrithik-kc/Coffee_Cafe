@@ -1,3 +1,4 @@
+import ContactUsSection from "@/components/ContactUsSection";
 import Footer from "@/components/Footer";
 import GallerySection from "@/components/GallerySection";
 import VisitUs from "@/components/location/VisitUs";
@@ -20,6 +21,8 @@ export default function Home() {
       <GallerySection />
 
       <VisitUs />
+
+      <ContactUsSection />
 
       <Footer />
     </main>
